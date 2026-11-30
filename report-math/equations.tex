@@ -1,0 +1,65 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=540pt,paperheight=700pt,margin=35pt]{geometry}
+\usepackage{amsmath,amssymb}
+\pagestyle{empty}
+\begin{document}
+\begin{align*}
+N&=512, &\Delta x&=\frac{3.5}{512}=0.0068359375\ \mathrm{cm},\\
+x_m&=(m-1)\Delta x,&f_p(m)&=7500\,10^{-0.667x_m}\ \mathrm{Hz},\\
+f_z(1)&=7580\ \mathrm{Hz},&f_z(m)&=0.985f_p(m-1),\quad m\geq2.
+\end{align*}
+\clearpage
+\begin{align*}
+Q_p&=8, & Q_z&=16,\\
+\mathrm{BW}_p(m)&=\frac{f_p(m)}{Q_p}, &\mathrm{BW}_z(m)&=\frac{f_z(m)}{Q_z},\\
+\mathrm{BW}_p(1)&=937.5\ \mathrm{Hz}, &\mathrm{BW}_z(1)&=473.75\ \mathrm{Hz}.
+\end{align*}
+\clearpage
+\begin{align*}
+\omega_p&=\frac{2\pi f_p}{f_s},&r_p&=1-\frac{\pi\mathrm{BW}_p}{f_s},\\
+\omega_z&=\frac{2\pi f_z}{f_s},&r_z&=1-\frac{\pi\mathrm{BW}_z}{f_s},\\
+R_m(z)&=\frac{G_{p,m}}{1-b_{1,m}z^{-1}+b_{2,m}z^{-2}},\\
+Z_m(z)&=G_{z,m}\left(1-a'_{1,m}z^{-1}+a'_{2,m}z^{-2}\right),\\
+b_{1,m}&=2r_p\cos\omega_p,&b_{2,m}&=r_p^2,\\
+a'_{1,m}&=2r_z\cos\omega_z,&a'_{2,m}&=r_z^2.
+\end{align*}
+\clearpage
+\begin{align*}
+G_{p,m}&=1-b_{1,m}+b_{2,m},\\
+G_{z,m}^{\mathrm{used}}&=\frac{1}{1-a'_{1,m}+a'_{2,m}},\\
+G_{z,m}^{\mathrm{table}}&=\frac{1}{2-2\cos\omega_z},\\
+R_m(1)&=1,\qquad Z_m(1)=1\quad\text{with the gain used},\\
+20\log_{10}\!\left(\prod_{j=1}^{191}
+\frac{G_{z,j}^{\mathrm{table}}}{G_{z,j}^{\mathrm{used}}}\right)&=-65.665\ \mathrm{dB}.
+\end{align*}
+\clearpage
+\begin{align*}
+x_\delta[n]&=\delta[n],&x_{\sin}[n]&=\sin\!\left(2\pi\frac{1000}{16000}n\right),\\
+S_m(z)&=R_m(z)P_{m-1}(z),&P_m(z)&=Z_m(z)S_m(z),\\
+P_0(z)&=X(z),&H_m(z)&=R_m(z)\prod_{j=1}^{m-1}R_j(z)Z_j(z),\\
+L&=32768,&\frac{L}{f_s}&=2.048\ \mathrm{s}.
+\end{align*}
+\clearpage
+\begin{align*}
+d_m[n]&=s_m[n]-s_{m+1}[n],\\
+e_m[n]&=d_m[n]-d_{m+1}[n]\\
+&=s_m[n]-2s_{m+1}[n]+s_{m+2}[n],\\
+\frac{\partial s}{\partial x}&\approx-\frac{d_m}{\Delta x},&
+\frac{\partial^2s}{\partial x^2}&\approx\frac{e_m}{(\Delta x)^2},\\
+t_{\mathrm{row}\ 1001}&=\frac{1001-1}{16000}=0.0625\ \mathrm{s}.
+\end{align*}
+\clearpage
+\begin{align*}
+H_m[k]&=\sum_{n=0}^{L-1}h_m[n]e^{-\mathrm{j}2\pi kn/L},\\
+f_k&=\frac{kf_s}{L},\qquad 0\leq k\leq L/2,\\
+M_m[k]&=20\log_{10}|H_m[k]|,\\
+H_{d,192}&=H_{192}-H_{193},\\
+H_{e,192}&=H_{192}-2H_{193}+H_{194}.
+\end{align*}
+\clearpage
+\begin{align*}
+M_{\mathrm{norm}}[k]&=M[k]-\max_q M[q],\\
+\max_k M_{\mathrm{norm}}[k]&=0\ \mathrm{dB},\\
+\Delta f&=\frac{16000}{32768}=0.48828125\ \mathrm{Hz}.
+\end{align*}
+\end{document}
